@@ -3,105 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e9e7df">
-<title>ЛИСТ — цифровая мастерская</title>
+<meta name="theme-color" content="#f3f1eb">
+<meta name="description" content="Практическое руководство по Python: основы языка, примеры кода и небольшие задания.">
+<title>Тетрадь Python — практика программирования</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--paper:#e9e7df;--ink:#20221f;--muted:#777a72;--line:#c9c8bf;--panel:#f2f0e9;--accent:#d34b32;--blue:#466b80}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;min-height:100vh}
-header{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw}
-.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:.16em}.mark{width:26px;height:26px;border:2px solid var(--ink);position:relative;transform:rotate(-8deg)}.mark:after{content:"";position:absolute;width:8px;height:8px;background:var(--accent);right:-5px;top:-5px}
-.meta,.mono{font:11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-main{max-width:1440px;margin:auto;padding:38px 4vw 50px}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.eyebrow{font:11px 'DM Mono',monospace;color:var(--accent);letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
-h1{font-size:clamp(34px,5vw,64px);line-height:.98;letter-spacing:-.065em;margin:0;font-weight:600}.intro p{max-width:330px;color:#666960;font-size:13px;line-height:1.7;margin:0 0 4px}
-.workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:stretch}
-.tools{background:var(--panel);border:1px solid var(--line);padding:17px;display:flex;flex-direction:column;gap:18px}
-.group-title{font:10px 'DM Mono',monospace;text-transform:uppercase;color:var(--muted);letter-spacing:.12em;margin-bottom:9px}
-.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.tool{height:42px;border:1px solid var(--line);background:transparent;color:var(--ink);font:11px 'DM Mono',monospace;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
-.tool:hover{border-color:var(--ink)}.tool.active{background:var(--ink);color:#f4f1e8;border-color:var(--ink)}
-.tool svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
-input[type=color]{width:100%;height:38px;border:1px solid var(--line);padding:3px;background:transparent;cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.range-line{display:flex;justify-content:space-between;font:10px 'DM Mono',monospace;color:var(--muted);margin-bottom:8px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.action{height:37px;border:1px solid var(--line);background:transparent;font:10px 'DM Mono',monospace;text-transform:uppercase;cursor:pointer;color:var(--ink)}.action:hover{border-color:var(--ink)}.action.primary{background:var(--accent);color:white;border-color:var(--accent)}
-.stage{min-width:0;border:1px solid var(--line);background:#d9d7cf;padding:14px;display:flex;flex-direction:column}
-.stage-top{display:flex;justify-content:space-between;align-items:center;padding:0 2px 12px}.stage-top .mono{color:#62655e}
-.canvas-wrap{position:relative;flex:1;min-height:500px;background:#fff;overflow:hidden;box-shadow:0 2px 10px #24251d12;touch-action:none}
-canvas{display:block;width:100%;height:100%;cursor:crosshair}
-.stage-bottom{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 0;gap:10px}
-.status{font:10px 'DM Mono',monospace;color:#62655e}.toggle{display:flex;align-items:center;gap:8px;font:10px 'DM Mono',monospace;color:#62655e;cursor:pointer}.toggle input{accent-color:var(--accent)}
-footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:17px 4vw;color:var(--muted);font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
-@media(max-width:760px){header{height:62px}.intro{display:block}.intro p{margin-top:16px}.workspace{grid-template-columns:1fr}.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tools .wide{grid-column:1/-1}.canvas-wrap{min-height:58vh}.stage{padding:9px}.meta{display:none}}
-@media(max-width:420px){main{padding-top:27px}.tools{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
+:root{--bg:#f3f1eb;--paper:#fbfaf6;--ink:#242722;--muted:#777a70;--line:#d8d6cc;--red:#b94e39;--green:#466a58;--code:#202722;--code-ink:#e7e9df;--yellow:#e4bd64}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:var(--bg);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:800;letter-spacing:.08em}.brand-mark{width:27px;height:27px;background:var(--green);color:white;display:grid;place-items:center;font:14px 'DM Mono',monospace;border-radius:2px}.topnav{display:flex;gap:26px;font-size:11px;color:var(--muted)}.topnav a:hover{color:var(--red)}
+main{max-width:1260px;margin:auto;padding:62px 5vw 90px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:35px 0 65px;border-bottom:1px solid var(--line)}
+.kicker,.label,.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(48px,7vw,88px);line-height:.93;letter-spacing:-.075em;font-weight:600;margin:19px 0 22px}.hero p{font-size:15px;line-height:1.8;color:#65695f;max-width:530px;margin:0}
+.hero-card{background:var(--code);color:var(--code-ink);padding:24px 25px;transform:rotate(1deg);box-shadow:12px 12px 0 #d9d5c9;min-width:0}.code-head{display:flex;justify-content:space-between;color:#aab1a5;font:10px 'DM Mono',monospace;padding-bottom:18px;border-bottom:1px solid #ffffff20}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:#7d877b}.hero-code{font:12px/1.9 'DM Mono',monospace;white-space:pre-wrap;margin:20px 0 0}.kw{color:#d7a66e}.fn{color:#9fc4a7}.str{color:#d9c17b}.num{color:#c6a6d9}.comment{color:#8d978b}
+.hero-foot{font:10px 'DM Mono',monospace;color:#aab1a5;margin-top:20px;display:flex;justify-content:space-between}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:57px 0 22px}.section-head h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.055em;font-weight:600;margin:7px 0 0}.section-head p{font-size:12px;color:var(--muted);max-width:300px;line-height:1.6;margin:0}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson{background:var(--paper);border:1px solid var(--line);padding:20px;min-height:180px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}.lesson:hover{border-color:var(--green);transform:translateY(-2px)}.lesson-top{display:flex;justify-content:space-between;font:10px 'DM Mono',monospace;color:var(--muted)}.lesson h3{font-size:19px;letter-spacing:-.04em;margin:27px 0 7px}.lesson p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.lesson .go{margin-top:auto;padding-top:18px;font:10px 'DM Mono',monospace;color:var(--green)}
+.learn-grid{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}.side{position:sticky;top:90px;background:var(--paper);border:1px solid var(--line);padding:17px}.side-title{font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 12px}.side a{display:block;font-size:12px;padding:9px 10px;color:#66695f;border-left:2px solid transparent}.side a:hover,.side a.active{color:var(--green);border-color:var(--green);background:#466a580c}
+.lesson-body{min-width:0}.topic{background:var(--paper);border:1px solid var(--line);padding:26px;margin-bottom:14px;scroll-margin-top:90px}.topic-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.topic-num{font:11px 'DM Mono',monospace;color:var(--red)}.topic h3{font-size:23px;letter-spacing:-.045em;margin:0;font-weight:650}.topic p{font-size:13px;line-height:1.8;color:#65695f;margin:10px 0}.codebox{background:var(--code);color:var(--code-ink);margin:17px 0 12px;overflow:hidden}.codebar{height:36px;border-bottom:1px solid #ffffff1a;display:flex;align-items:center;justify-content:space-between;padding:0 13px;color:#9da79b;font:9px 'DM Mono',monospace}.copy{border:1px solid #ffffff30;background:transparent;color:#dce1d7;padding:5px 9px;font:9px 'DM Mono',monospace;cursor:pointer}.copy:hover{background:#ffffff12}.codebox pre{padding:17px;margin:0;overflow:auto;font:12px/1.85 'DM Mono',monospace}.note{border-left:3px solid var(--yellow);padding:10px 13px;background:#e4bd6418;font-size:11px;line-height:1.65;color:#69695f;margin-top:15px}
+.exercise{background:#edf0e9;border:1px solid #d5dbd1;padding:20px;margin-top:14px}.exercise .label{color:var(--green)}.exercise h4{font-size:16px;margin:9px 0}.exercise p{font-size:12px}.answer-btn{background:transparent;border:1px solid #9eaa9b;padding:8px 11px;font:10px 'DM Mono',monospace;cursor:pointer;color:#435b49}.answer{display:none;margin-top:12px;background:#fff;padding:13px;font:11px/1.7 'DM Mono',monospace;white-space:pre-wrap}.answer.open{display:block}
+.reference{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ref-card{border:1px solid var(--line);background:var(--paper);padding:20px}.ref-card h3{font-size:16px;margin:0 0 8px}.ref-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:22px 5vw;display:flex;justify-content:space-between;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.06em}
+@media(max-width:800px){main{padding-top:35px}.hero{grid-template-columns:1fr;gap:32px}.hero-card{max-width:600px}.path{grid-template-columns:1fr 1fr}.learn-grid{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:3px}.side-title{width:100%}.side a{padding:7px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:520px){header{padding:0 18px}.topnav{gap:12px;font-size:10px}main{padding-left:18px;padding-right:18px}.path,.reference{grid-template-columns:1fr}.lesson{min-height:150px}.topic{padding:19px}.hero{padding-top:15px}.hero-code{font-size:10px}footer{padding:18px;gap:10px;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark"></span> ЛИСТ</div><div class="meta">Браузерная мастерская / 001</div></header>
+<header><a class="brand" href="#"><span class="brand-mark">Py</span> ТЕТРАДЬ PYTHON</a><nav class="topnav"><a href="#route">Маршрут</a><a href="#lessons">Уроки</a><a href="#reference">Шпаргалка</a></nav></header>
 <main>
-<section class="intro"><div><div class="eyebrow">Инструмент для быстрых идей</div><h1>Сначала линия.<br>Потом всё остальное.</h1></div><p>Небольшое пространство для набросков, схем и заметок. Без регистрации и лишних панелей. Ваши рисунки остаются в этом браузере, пока Вы не сохраните их.</p></section>
-<section class="workspace">
-<aside class="tools">
-<div class="wide"><div class="group-title">Инструменты</div><div class="tool-grid">
-<button class="tool active" data-tool="pen"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14 7 3 3"/></svg>Кисть</button>
-<button class="tool" data-tool="line"><svg viewBox="0 0 24 24"><path d="M4 20 20 4"/></svg>Линия</button>
-<button class="tool" data-tool="rect"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14"/></svg>Рамка</button>
-<button class="tool" data-tool="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Круг</button>
-<button class="tool" data-tool="eraser"><svg viewBox="0 0 24 24"><path d="m3 15 9-10 9 8-7 7H8l-5-5Z"/><path d="m8 20 7-8"/></svg>Ластик</button>
-</div></div>
-<div><div class="group-title">Цвет линии</div><input id="color" type="color" value="#252823"></div>
-<div><div class="range-line"><span>Толщина</span><span id="sizeValue">4 px</span></div><input id="size" type="range" min="1" max="32" value="4"></div>
-<div class="wide"><div class="group-title">Действия</div><div class="actions">
-<button class="action" id="undo">Отменить</button><button class="action" id="redo">Повторить</button>
-<button class="action" id="clear">Очистить</button><button class="action primary" id="save">Скачать PNG</button>
-</div></div>
-</aside>
-<section class="stage">
-<div class="stage-top"><span class="mono">Рабочий лист / Без номера</span><span class="mono" id="dimensions">—</span></div>
-<div class="canvas-wrap" id="canvasWrap"><canvas id="board"></canvas></div>
-<div class="stage-bottom"><span class="status" id="status">ГОТОВО К РАБОТЕ</span><label class="toggle"><input id="grid" type="checkbox" checked> Сетка</label></div>
+<section class="hero">
+<div><div class="kicker">Язык программирования / Практический курс</div><h1>Пишите код.<br>Разбирайтесь.<br>Создавайте.</h1><p>Небольшая учебная мастерская по Python. Здесь собраны понятные объяснения, короткие примеры и задания, которые помогают перейти от первой строки кода к собственным программам.</p></div>
+<div class="hero-card"><div class="code-head"><span>first_program.py</span><span class="dots"><i></i><i></i><i></i></span></div><pre class="hero-code"><span class="comment"># Ваша первая программа</span>
+<span class="fn">name</span> = <span class="fn">input</span>(<span class="str">"Как Вас зовут? "</span>)
+<span class="fn">print</span>(<span class="str">f"Привет, {name}!"</span>)
+
+<span class="comment"># Дальше — больше.</span></pre><div class="hero-foot"><span>PYTHON 3</span><span>01 / START</span></div></div>
 </section>
+<section id="route"><div class="section-head"><div><div class="eyebrow">С чего начать</div><h2>Маршрут обучения</h2></div><p>Идите по порядку: каждый следующий раздел использует идеи из предыдущего.</p></div>
+<div class="path">
+<a class="lesson" href="#variables"><div class="lesson-top"><span>01 / ОСНОВА</span><span>10 МИН</span></div><h3>Переменные и типы</h3><p>Научитесь хранить текст, числа и логические значения.</p><span class="go">Открыть урок ↗</span></a>
+<a class="lesson" href="#conditions"><div class="lesson-top"><span>02 / ЛОГИКА</span><span>12 МИН</span></div><h3>Условия</h3><p>Научитесь выполнять разные действия в зависимости от ситуации.</p><span class="go">Открыть урок ↗</span></a>
+<a class="lesson" href="#loops"><div class="lesson-top"><span>03 / ПОВТОРЕНИЕ</span><span>12 МИН</span></div><h3>Циклы</h3><p>Повторяйте действия без копирования одинаковых строк.</p><span class="go">Открыть урок ↗</span></a>
+<a class="lesson" href="#lists"><div class="lesson-top"><span>04 / ДАННЫЕ</span><span>15 МИН</span></div><h3>Списки</h3><p>Храните наборы значений и работайте с каждым элементом.</p><span class="go">Открыть урок ↗</span></a>
+<a class="lesson" href="#functions"><div class="lesson-top"><span>05 / СТРУКТУРА</span><span>15 МИН</span></div><h3>Функции</h3><p>Выносите повторяющийся код в отдельные блоки.</p><span class="go">Открыть урок ↗</span></a>
+<a class="lesson" href="#files"><div class="lesson-top"><span>06 / ПРАКТИКА</span><span>15 МИН</span></div><h3>Работа с файлами</h3><p>Читайте и сохраняйте данные в текстовые файлы.</p><span class="go">Открыть урок ↗</span></a>
+</div></section>
+<section id="lessons"><div class="section-head"><div><div class="eyebrow">Короткие объяснения</div><h2>Уроки и примеры</h2></div><p>Примеры можно копировать и запускать в Python 3 на своём компьютере.</p></div>
+<div class="learn-grid">
+<aside class="side"><div class="side-title">Содержание</div><a href="#variables">01. Переменные</a><a href="#conditions">02. Условия</a><a href="#loops">03. Циклы</a><a href="#lists">04. Списки</a><a href="#functions">05. Функции</a><a href="#files">06. Файлы</a></aside>
+<div class="lesson-body">
+<article class="topic" id="variables"><div class="topic-head"><span class="topic-num">01</span><h3>Переменные и типы данных</h3></div><p>Переменная — это имя, которое указывает на значение. В Python не нужно заранее объявлять тип: он определяется автоматически.</p><div class="codebox"><div class="codebar"><span>variables.py</span><button class="copy">КОПИРОВАТЬ</button></div><pre>name = "Алексей"       # str — строка
+age = 16               # int — целое число
+height = 1.75          # float — дробное число
+is_student = True      # bool — логическое значение
+
+print(name)
+print(age + 1)
+print(type(height))</pre></div><div class="note">Имена переменных обычно пишут в стиле snake_case: user_name, total_price. Имя должно объяснять, что хранится внутри.</div></article>
+<article class="topic" id="conditions"><div class="topic-head"><span class="topic-num">02</span><h3>Условия if, elif и else</h3></div><p>Условная конструкция позволяет выбрать ветку программы. После условия ставится двоеточие, а тело блока выделяется отступом.</p><div class="codebox"><div class="codebar"><span>conditions.py</span><button class="copy">КОПИРОВАТЬ</button></div><pre>temperature = 18
+
+if temperature > 25:
+    print("Тепло")
+elif temperature >= 15:
+    print("Комфортно")
+else:
+    print("Прохладно")</pre></div><div class="note">Python использует отступы для определения блоков кода. Обычно применяется 4 пробела.</div></article>
+<article class="topic" id="loops"><div class="topic-head"><span class="topic-num">03</span><h3>Циклы for и while</h3></div><p>Цикл for перебирает элементы последовательности. while повторяет блок, пока условие остаётся истинным.</p><div class="codebox"><div class="codebar"><span>loops.py</span><button class="copy">КОПИРОВАТЬ</button></div><pre>for number in range(1, 6):
+    print(number)
+
+count = 3
+while count > 0:
+    print("Осталось:", count)
+    count -= 1</pre></div><div class="note">Следите за условием while: если оно никогда не станет ложным, цикл не завершится самостоятельно.</div></article>
+<article class="topic" id="lists"><div class="topic-head"><span class="topic-num">04</span><h3>Списки</h3></div><p>Список хранит несколько элементов в одном объекте. Индексация начинается с нуля, поэтому первый элемент имеет индекс 0.</p><div class="codebox"><div class="codebar"><span>lists.py</span><button class="copy">КОПИРОВАТЬ</button></div><pre>languages = ["Python", "JavaScript", "C#"]
+
+languages.append("Go")
+print(languages[0])
+
+for language in languages:
+    print("Я изучаю", language)</pre></div></article>
+<article class="topic" id="functions"><div class="topic-head"><span class="topic-num">05</span><h3>Функции</h3></div><p>Функция объединяет инструкции под одним именем. Параметры передают ей данные, а return возвращает результат.</p><div class="codebox"><div class="codebar"><span>functions.py</span><button class="copy">КОПИРОВАТЬ</button></div><pre>def calculate_area(width, height):
+    return width * height
+
+room_area = calculate_area(4, 5)
+print("Площадь:", room_area)</pre></div></article>
+<article class="topic" id="files"><div class="topic-head"><span class="topic-num">06</span><h3>Чтение и запись файлов</h3></div><p>Конструкция with автоматически закрывает файл после завершения блока. Режим "w" записывает данные заново, "a" добавляет их в конец.</p><div class="codebox"><div class="codebar"><span>files.py</span><button class="copy">КОПИРОВАТЬ</button></div><pre>with open("notes.txt", "w", encoding="utf-8") as file:
+    file.write("Моя первая заметка")
+
+with open("notes.txt", "r", encoding="utf-8") as file:
+    content = file.read()
+
+print(content)</pre></div><div class="note">Если файл важен, не используйте режим "w" без необходимости: он перезаписывает существующее содержимое.</div></article>
+</div></div></section>
+<section><div class="section-head"><div><div class="eyebrow">Проверьте себя</div><h2>Небольшая задача</h2></div><p>Сначала попробуйте решить самостоятельно, затем откройте подсказку.</p></div>
+<div class="exercise"><div class="label">ЗАДАНИЕ / 01</div><h4>Сумма двух чисел</h4><p>Создайте переменные <code>a</code> и <code>b</code>, присвойте им числа 12 и 8. Выведите их сумму с помощью <code>print()</code>.</p><button class="answer-btn">ПОКАЗАТЬ РЕШЕНИЕ</button><div class="answer">a = 12
+b = 8
+print(a + b)  # 20</div></div>
 </section>
+<section id="reference"><div class="section-head"><div><div class="eyebrow">На каждый день</div><h2>Короткая шпаргалка</h2></div></div><div class="reference">
+<div class="ref-card"><h3>Ввод и вывод</h3><p><code>print(value)</code> — вывести значение. <code>input("Текст")</code> — получить ввод пользователя в виде строки.</p></div>
+<div class="ref-card"><h3>Преобразование типов</h3><p><code>int("42")</code> — целое число. <code>float("3.14")</code> — дробное. <code>str(25)</code> — строка.</p></div>
+<div class="ref-card"><h3>Сравнения</h3><p><code>==</code> равно · <code>!=</code> не равно · <code>&gt;</code> больше · <code>&lt;</code> меньше · <code>&gt;=</code> не меньше.</p></div>
+<div class="ref-card"><h3>Полезные функции</h3><p><code>len(items)</code> — длина. <code>sum(numbers)</code> — сумма. <code>max(items)</code> — максимум. <code>min(items)</code> — минимум.</p></div>
+</div></section>
 </main>
-<footer><span>ЛИСТ — цифровая мастерская</span><span>Создано для свободного черчения</span></footer>
+<footer><span>ТЕТРАДЬ PYTHON · УЧЕБНЫЙ ПРОЕКТ</span><span>PYTHON 3 / ОСНОВЫ И ПРАКТИКА</span></footer>
 <script>
-const canvas=document.getElementById('board'),wrap=document.getElementById('canvasWrap'),ctx=canvas.getContext('2d');
-const colorInput=document.getElementById('color'),sizeInput=document.getElementById('size'),gridInput=document.getElementById('grid');
-let tool='pen',drawing=false,start=null,last=null,history=[],redoStack=[],snapshot=null,gridOn=true;
-function dimensions(){const r=wrap.getBoundingClientRect();return {w:Math.max(1,Math.floor(r.width)),h:Math.max(1,Math.floor(r.height))}}
-function saveState(){try{history.push(canvas.toDataURL());if(history.length>35)history.shift();redoStack=[]}catch(e){}}
-function drawGrid(){if(!gridOn)return;ctx.save();ctx.strokeStyle='#e9e9e5';ctx.lineWidth=1;for(let x=0;x<canvas.width;x+=24){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,canvas.height);ctx.stroke()}for(let y=0;y<canvas.height;y+=24){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(canvas.width,y+.5);ctx.stroke()}ctx.restore()}
-function renderBase(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);drawGrid()}
-function resize(){const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);const d=dimensions();canvas.width=d.w*devicePixelRatio;canvas.height=d.h*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);renderBase();if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,d.w,d.h);document.getElementById('dimensions').textContent=d.w+' × '+d.h}
-function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
-function style(){ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Number(sizeInput.value);ctx.strokeStyle=tool==='eraser'?'#ffffff':colorInput.value}
-function drawShape(a,b){style();ctx.beginPath();if(tool==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else if(tool==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y)}else if(tool==='circle'){const rx=(b.x-a.x)/2,ry=(b.y-a.y)/2;ctx.ellipse(a.x+rx,a.y+ry,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2)}ctx.stroke()}
-function restore(data,stack){const img=new Image();img.onload=()=>{renderBase();ctx.drawImage(img,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio)};img.src=data}
-canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);start=last=point(e);saveState();snapshot=canvas.toDataURL();style();if(tool==='pen'||tool==='eraser'){ctx.beginPath();ctx.moveTo(start.x,start.y)}document.getElementById('status').textContent='РИСОВАНИЕ…'});
-canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);if(tool==='pen'||tool==='eraser'){style();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p}else{const img=new Image();img.onload=()=>{renderBase();ctx.drawImage(img,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio);drawShape(start,p)};img.src=snapshot}});
-function finish(){if(!drawing)return;drawing=false;start=null;snapshot=null;document.getElementById('status').textContent='ИЗМЕНЕНИЯ СОХРАНЕНЫ'}
-canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
-document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));canvas.style.cursor=tool==='eraser'?'cell':'crosshair'}));
-sizeInput.addEventListener('input',()=>document.getElementById('sizeValue').textContent=sizeInput.value+' px');
-gridInput.addEventListener('change',()=>{const image=canvas.toDataURL();gridOn=gridInput.checked;const img=new Image();img.onload=()=>{renderBase();ctx.drawImage(img,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio)};img.src=image});
-document.getElementById('undo').onclick=()=>{if(!history.length)return;redoStack.push(canvas.toDataURL());restore(history.pop())};
-document.getElementById('redo').onclick=()=>{if(!redoStack.length)return;history.push(canvas.toDataURL());restore(redoStack.pop())};
-document.getElementById('clear').onclick=()=>{if(!confirm('Очистить рабочий лист?'))return;saveState();renderBase();document.getElementById('status').textContent='ЛИСТ ОЧИЩЕН'};
-document.getElementById('save').onclick=()=>{const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;const c=out.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,0,0);const a=document.createElement('a');a.download='list-sketch.png';a.href=out.toDataURL('image/png');a.click();document.getElementById('status').textContent='PNG ЭКСПОРТИРОВАН'};
-document.addEventListener('keydown',e=>{
-  const mod=e.ctrlKey||e.metaKey;
-  if(!mod||e.altKey)return;
-  const key=e.key.toLowerCase();
-  if(key==='z'){
-    e.preventDefault();
-    if(e.shiftKey)document.getElementById('redo').click();
-    else document.getElementById('undo').click();
-  }else if(key==='y'){
-    e.preventDefault();
-    document.getElementById('redo').click();
-  }
-});
-new ResizeObserver(()=>resize()).observe(wrap);resize();saveState();
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const code=button.closest('.codebox').querySelector('pre').innerText;try{await navigator.clipboard.writeText(code);button.textContent='СКОПИРОВАНО';setTimeout(()=>button.textContent='КОПИРОВАТЬ',1400)}catch(e){button.textContent='НЕ УДАЛОСЬ';setTimeout(()=>button.textContent='КОПИРОВАТЬ',1400)}}));
+document.querySelectorAll('.answer-btn').forEach(button=>button.addEventListener('click',()=>{const answer=button.nextElementSibling;answer.classList.toggle('open');button.textContent=answer.classList.contains('open')?'СКРЫТЬ РЕШЕНИЕ':'ПОКАЗАТЬ РЕШЕНИЕ'}));
+const links=[...document.querySelectorAll('.side a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>s&&observer.observe(s));
 </script>
 </body></html>
