@@ -236,7 +236,7 @@ document.getElementById('runCode').addEventListener('click',async()=>{
       const value=window.prompt(String(prompt??''));
       return value===null?'':value;
     });
-    await py.runPythonAsync('import builtins as __browser_builtins\\n__browser_builtins.input = __browser_input\\n'+source);
+    await py.runPythonAsync('import builtins as __browser_builtins\n__browser_builtins.input = __browser_input\n'+source);
     const result=(stdout+stderr).replace(/\n+$/,'');
     codeOutput.textContent=result||'✓ Программа завершилась без ошибок. Вывода нет.';
     runtimeStatus.textContent='ВЫПОЛНЕНО';
