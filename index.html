@@ -27,10 +27,40 @@ h1{font-size:clamp(48px,7vw,88px);line-height:.93;letter-spacing:-.075em;font-we
 footer{border-top:1px solid var(--line);padding:22px 5vw;display:flex;justify-content:space-between;color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:.06em}
 @media(max-width:800px){main{padding-top:35px}.hero{grid-template-columns:1fr;gap:32px}.hero-card{max-width:600px}.path{grid-template-columns:1fr 1fr}.learn-grid{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:3px}.side-title{width:100%}.side a{padding:7px}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:520px){header{padding:0 18px}.topnav{gap:12px;font-size:10px}main{padding-left:18px;padding-right:18px}.path,.reference{grid-template-columns:1fr}.lesson{min-height:150px}.topic{padding:19px}.hero{padding-top:15px}.hero-code{font-size:10px}footer{padding:18px;gap:10px;flex-direction:column}}
+
+/* Monochrome dark interface */
+:root{--bg:#090a0a;--paper:#111313;--ink:#f1f2ef;--muted:#929792;--line:#292d2b;--red:#f0f0ec;--green:#c9cec8;--code:#050606;--code-ink:#f0f1ed;--yellow:#a9aaa2}
+body{background:var(--bg);color:var(--ink)}
+header{background:#090a0a;border-color:var(--line)}
+.brand-mark{background:#f0f1ed;color:#101211}
+.topnav a:hover,.lesson .go,.side a:hover,.side a.active{color:#fff}
+.hero p,.section-head p,.lesson p,.topic p,.ref-card p{color:#a1a69f}
+.hero-card{background:#111414;box-shadow:10px 10px 0 #252927}
+.lesson,.topic,.side,.ref-card{background:#111313;border-color:#292d2b}
+.lesson:hover{border-color:#aeb4ac}
+.side a{color:#a2a69f}.side a:hover,.side a.active{border-color:#e8eae5;background:#ffffff0b}
+.codebox,.hero-card{background:#050606}
+.note{background:#ffffff08;color:#c1c4bd;border-color:#85877e}
+.exercise{background:#151817;border-color:#303631}.exercise .label{color:#e2e4df}.answer-btn{color:#f0f1ed;border-color:#626a62}.answer{background:#090b0a;color:#f1f2ef}
+footer{border-color:var(--line);color:#929792}
+.editor-shell{background:#080a09;border:1px solid #343936;color:#f2f3ef}
+.editor-toolbar,.output-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-bottom:1px solid #292e2a;font:10px 'DM Mono',monospace;color:#aab0a9}
+.editor-file{display:flex;align-items:center;gap:9px}.file-dot{width:7px;height:7px;border-radius:50%;background:#e5e7e1}.editor-tag{color:#747b73;border:1px solid #343a35;padding:3px 6px;font-size:8px}
+.editor-actions{display:flex;gap:7px}.editor-btn{background:transparent;color:#e8eae5;border:1px solid #444b45;padding:8px 11px;font:9px 'DM Mono',monospace;cursor:pointer}.editor-btn:hover{background:#ffffff12}.run-btn{background:#f0f1ed;color:#101211;border-color:#f0f1ed}.run-btn:hover{background:#d7dad3}
+.editor-work{display:grid;grid-template-columns:42px minmax(0,1fr);min-height:260px;max-height:470px;overflow:auto;padding:14px 0;font:12px/1.8 'DM Mono',monospace}
+.line-numbers{padding:0 12px;text-align:right;color:#5e665f;white-space:pre;user-select:none}
+#codeEditor{display:block;width:100%;min-height:230px;resize:vertical;border:0;outline:0;background:transparent;color:#e9ece6;font:inherit;line-height:1.8;padding:0 15px 0 0;tab-size:4;white-space:pre;overflow:auto}
+#codeEditor::selection{background:#5b665c}
+.output-head{border-top:1px solid #292e2a;border-bottom:0;color:#aab0a9}
+#runtimeStatus{font-size:9px;color:#929a91}
+.code-output{min-height:76px;max-height:220px;overflow:auto;margin:0;padding:14px 16px 18px;color:#d9ded6;background:#0d100e;font:11px/1.7 'DM Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.editor-foot{display:flex;justify-content:space-between;gap:12px;padding:10px 15px;border-top:1px solid #292e2a;color:#777f77;font:9px 'DM Mono',monospace}
+.editor-hint{font-size:11px;line-height:1.7;color:#9da29b;margin-top:12px}
+@media(max-width:520px){.editor-toolbar{align-items:flex-start}.editor-file{flex-wrap:wrap}.editor-actions{gap:5px}.editor-btn{padding:8px}.editor-foot{flex-direction:column}.editor-work{min-height:230px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="#"><span class="brand-mark">Py</span> ТЕТРАДЬ PYTHON</a><nav class="topnav"><a href="#route">Маршрут</a><a href="#lessons">Уроки</a><a href="#reference">Шпаргалка</a></nav></header>
+<header><a class="brand" href="#"><span class="brand-mark">Py</span> ТЕТРАДЬ PYTHON</a><nav class="topnav"><a href="#editor">Редактор</a><a href="#route">Маршрут</a><a href="#lessons">Уроки</a><a href="#reference">Шпаргалка</a></nav></header>
 <main>
 <section class="hero">
 <div><div class="kicker">Язык программирования / Практический курс</div><h1>Пишите код.<br>Разбирайтесь.<br>Создавайте.</h1><p>Небольшая учебная мастерская по Python. Здесь собраны понятные объяснения, короткие примеры и задания, которые помогают перейти от первой строки кода к собственным программам.</p></div>
@@ -39,6 +69,21 @@ footer{border-top:1px solid var(--line);padding:22px 5vw;display:flex;justify-co
 <span class="fn">print</span>(<span class="str">f"Привет, {name}!"</span>)
 
 <span class="comment"># Дальше — больше.</span></pre><div class="hero-foot"><span>PYTHON 3</span><span>01 / START</span></div></div>
+</section>
+
+<section id="editor" class="editor-section">
+<div class="section-head"><div><div class="eyebrow">Интерактивная среда</div><h2>Редактор Python</h2></div><p>Пишите код и запускайте его прямо в браузере. Выполнение происходит локально через Python WebAssembly.</p></div>
+<div class="editor-shell">
+<div class="editor-toolbar"><div class="editor-file"><span class="file-dot"></span> main.py <span class="editor-tag">PYTHON 3</span></div><div class="editor-actions"><button id="resetCode" class="editor-btn">СБРОСИТЬ</button><button id="runCode" class="editor-btn run-btn">▶ ЗАПУСТИТЬ</button></div></div>
+<div class="editor-work"><div class="line-numbers" id="lineNumbers">1</div><textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Редактор Python" wrap="off">name = "Python"
+for number in range(1, 4):
+    print(f"{name}: шаг {number}")
+
+print("Программа выполнена.")</textarea></div>
+<div class="output-head"><span>ВЫВОД ПРОГРАММЫ</span><span id="runtimeStatus">СРЕДА НЕ ЗАГРУЖЕНА</span></div><pre id="codeOutput" class="code-output">Нажмите «Запустить», чтобы выполнить код.</pre>
+<div class="editor-foot"><span>Выполнение в браузере · Без отправки кода на сервер</span><span id="pyStatus">PYTHON ЗАГРУЗИТСЯ ПРИ ПЕРВОМ ЗАПУСКЕ</span></div>
+</div>
+<p class="editor-hint">Примечание: среда загружается с CDN при первом запуске, поэтому для выполнения кода требуется подключение к интернету. Команды, ожидающие ввод через <code>input()</code>, пока не поддерживаются.</p>
 </section>
 <section id="route"><div class="section-head"><div><div class="eyebrow">С чего начать</div><h2>Маршрут обучения</h2></div><p>Идите по порядку: каждый следующий раздел использует идеи из предыдущего.</p></div>
 <div class="path">
@@ -112,6 +157,21 @@ print(a + b)  # 20</div></div>
 <script>
 document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const code=button.closest('.codebox').querySelector('pre').innerText;try{await navigator.clipboard.writeText(code);button.textContent='СКОПИРОВАНО';setTimeout(()=>button.textContent='КОПИРОВАТЬ',1400)}catch(e){button.textContent='НЕ УДАЛОСЬ';setTimeout(()=>button.textContent='КОПИРОВАТЬ',1400)}}));
 document.querySelectorAll('.answer-btn').forEach(button=>button.addEventListener('click',()=>{const answer=button.nextElementSibling;answer.classList.toggle('open');button.textContent=answer.classList.contains('open')?'СКРЫТЬ РЕШЕНИЕ':'ПОКАЗАТЬ РЕШЕНИЕ'}));
-const links=[...document.querySelectorAll('.side a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>s&&observer.observe(s));
+
+const codeEditor=document.getElementById('codeEditor');
+const lineNumbers=document.getElementById('lineNumbers');
+const codeOutput=document.getElementById('codeOutput');
+const runtimeStatus=document.getElementById('runtimeStatus');
+const pyStatus=document.getElementById('pyStatus');
+let pyodideInstance=null,pyodideLoading=null;
+function updateLineNumbers(){const count=codeEditor.value.split('\\n').length;lineNumbers.textContent=Array.from({length:count},(_,i)=>i+1).join('\\n')}
+codeEditor.addEventListener('input',updateLineNumbers);
+codeEditor.addEventListener('scroll',()=>{lineNumbers.scrollTop=codeEditor.scrollTop});
+codeEditor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=codeEditor.selectionStart,b=codeEditor.selectionEnd;codeEditor.setRangeText('    ',a,b,'end');updateLineNumbers()}if(e.key==='Enter'){e.preventDefault();const a=codeEditor.selectionStart;const before=codeEditor.value.slice(0,a);const indent=(before.match(/(?:^|\\n)([ \\t]*)[^\\n]*$/)||[])[1]||'';codeEditor.setRangeText('\\n'+indent,a,codeEditor.selectionEnd,'end');updateLineNumbers()}});
+async function loadPython(){if(pyodideInstance)return pyodideInstance;if(pyodideLoading)return pyodideLoading;runtimeStatus.textContent='ЗАГРУЗКА PYTHON…';pyStatus.textContent='ЗАГРУЗКА ИНТЕРПРЕТАТОРА';pyodideLoading=new Promise((resolve,reject)=>{if(window.loadPyodide){resolve();return}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';s.onload=resolve;s.onerror=()=>reject(new Error('Не удалось загрузить Python с CDN. Проверьте подключение к интернету.'));document.head.appendChild(s)}).then(async()=>{pyodideInstance=await window.loadPyodide();return pyodideInstance}).catch(e=>{pyodideLoading=null;throw e});return pyodideLoading}
+document.getElementById('runCode').addEventListener('click',async()=>{const btn=document.getElementById('runCode');btn.disabled=true;btn.textContent='ЗАПУСК…';codeOutput.textContent='';try{const py=await loadPython();let output='';py.setStdout({batched:s=>output+=s});py.setStderr({batched:s=>output+=s});await py.runPythonAsync(codeEditor.value);codeOutput.textContent=output||'Код выполнен. Вывода нет.';runtimeStatus.textContent='ВЫПОЛНЕНО';pyStatus.textContent='PYTHON 3 · ГОТОВ'}catch(e){codeOutput.textContent=String(e);runtimeStatus.textContent='ОШИБКА ВЫПОЛНЕНИЯ';pyStatus.textContent='ПРОВЕРЬТЕ КОД'}finally{btn.disabled=false;btn.textContent='▶ ЗАПУСТИТЬ'}});
+document.getElementById('resetCode').addEventListener('click',()=>{codeEditor.value='name = "Python"\\nfor number in range(1, 4):\\n    print(f"{name}: шаг {number}")\\n\\nprint("Программа выполнена.")';updateLineNumbers();codeOutput.textContent='Редактор сброшен. Нажмите «Запустить».';runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА'});
+updateLineNumbers();
+\nconst links=[...document.querySelectorAll('.side a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>s&&observer.observe(s));
 </script>
 </body></html>
