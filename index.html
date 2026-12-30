@@ -1,52 +1,94 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e9e6de"><meta name="description" content="ПОЛЕ — журнал о местах, архитектуре и природе.">
-<title>ПОЛЕ — журнал наблюдений</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9e7df">
+<title>ЛИСТ — цифровая мастерская</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap');
-:root{--paper:#e9e6de;--ink:#20221f;--muted:#77786f;--line:#c9c6bc;--card:#f1eee7;--red:#b74732}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
-.top{height:34px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 5%;font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-header{padding:24px 5% 19px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--ink)}.logo{font-size:30px;font-weight:800;letter-spacing:-.09em}.logo i{color:var(--red);font-style:normal}.nav{display:flex;gap:30px;font-size:12px;font-weight:700}.nav a:hover{color:var(--red)}.tools{justify-self:end;display:flex;gap:12px;align-items:center;font:10px 'DM Mono',monospace;text-transform:uppercase}.circle{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:none;cursor:pointer}.circle:hover{background:var(--ink);color:var(--paper)}
-.search{display:none;padding:15px 5%;border-bottom:1px solid var(--line)}.search.open{display:block}.search input{width:100%;border:0;border-bottom:1px solid var(--ink);background:none;padding:12px 0;font:18px Manrope;outline:0;color:var(--ink)}
-main{padding:0 5%}.hero{padding:58px 0 42px;display:grid;grid-template-columns:1.05fr .95fr;gap:6%;align-items:end}.eyebrow{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--red)}h1{font:500 clamp(55px,8.5vw,116px)/.91 'Playfair Display',Georgia,serif;letter-spacing:-.065em;margin:23px 0 25px}h1 em{color:var(--red);font-weight:500}.intro{font-size:14px;line-height:1.85;max-width:350px;color:#56584f;margin:0}
-.hero-art{height:380px;overflow:hidden;position:relative;background:#a5a99d}.hero-art svg{width:100%;height:100%;display:block}.art-caption{position:absolute;bottom:15px;left:17px;color:#f1eee7;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
-.issue{display:flex;justify-content:space-between;padding:15px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}.issue b{color:var(--red);font-weight:500}
-.section{display:flex;justify-content:space-between;align-items:end;padding:54px 0 22px}.section h2{font:500 37px 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:0}.section small{font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:none;padding:9px 13px;border-radius:2px;font:10px 'DM Mono',monospace;text-transform:uppercase;cursor:pointer;color:var(--muted)}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.story{background:var(--card);min-width:0;transition:transform .25s}.story:hover{transform:translateY(-4px)}.visual{height:215px;overflow:hidden;background:#c5c6ba}.visual svg{width:100%;height:100%;display:block;transition:transform .5s}.story:hover .visual svg{transform:scale(1.04)}.body{padding:18px 19px 20px}.meta{display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;text-transform:uppercase;color:var(--muted)}.story h3{font:500 25px/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.03em;margin:17px 0 12px}.story p{font-size:12px;line-height:1.7;color:#686960;margin:0;min-height:60px}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:13px;border-top:1px solid var(--line)}.read{font:10px 'DM Mono',monospace;text-transform:uppercase;color:var(--red)}.save{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px}.save.saved{color:var(--red)}.empty{display:none;padding:32px 0;color:var(--muted);font:11px 'DM Mono',monospace}
-.note{margin:68px 0 62px;background:#d6d4ca;padding:36px 4%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.note h2{font:500 clamp(32px,4vw,51px)/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.05em;margin:12px 0 0}.note p{font-size:13px;line-height:1.8;color:#5f6058;max-width:420px}.note button{margin-top:8px;background:var(--red);border:0;color:white;padding:13px 17px;font:10px 'DM Mono',monospace;text-transform:uppercase;cursor:pointer}.note button:hover{background:#873a2b}
-footer{border-top:1px solid var(--ink);padding:24px 5% 30px;display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;text-transform:uppercase;color:var(--muted)}footer .logo{font-size:21px;color:var(--ink)}
-@media(max-width:760px){header{grid-template-columns:1fr auto}.nav{grid-column:1/-1;grid-row:2;justify-content:space-between;margin-top:19px;gap:10px}.tools{grid-column:2;grid-row:1}.hero{grid-template-columns:1fr;gap:28px;padding-top:40px}.hero-art{height:300px}.grid{grid-template-columns:1fr 1fr}.visual{height:170px}.note{grid-template-columns:1fr;padding:30px 7%}.section{padding-top:42px}}
-@media(max-width:480px){.top{padding:0 5%;font-size:8px}.nav{font-size:10px}.tools span{display:none}.grid{grid-template-columns:1fr}.visual{height:220px}.story p{min-height:0}h1{font-size:64px}.hero-art{height:255px}.issue{font-size:8px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--paper:#e9e7df;--ink:#20221f;--muted:#777a72;--line:#c9c8bf;--panel:#f2f0e9;--accent:#d34b32;--blue:#466b80}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif;min-height:100vh}
+header{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw}
+.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;letter-spacing:.16em}.mark{width:26px;height:26px;border:2px solid var(--ink);position:relative;transform:rotate(-8deg)}.mark:after{content:"";position:absolute;width:8px;height:8px;background:var(--accent);right:-5px;top:-5px}
+.meta,.mono{font:11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+main{max-width:1440px;margin:auto;padding:38px 4vw 50px}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.eyebrow{font:11px 'DM Mono',monospace;color:var(--accent);letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(34px,5vw,64px);line-height:.98;letter-spacing:-.065em;margin:0;font-weight:600}.intro p{max-width:330px;color:#666960;font-size:13px;line-height:1.7;margin:0 0 4px}
+.workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:stretch}
+.tools{background:var(--panel);border:1px solid var(--line);padding:17px;display:flex;flex-direction:column;gap:18px}
+.group-title{font:10px 'DM Mono',monospace;text-transform:uppercase;color:var(--muted);letter-spacing:.12em;margin-bottom:9px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tool{height:42px;border:1px solid var(--line);background:transparent;color:var(--ink);font:11px 'DM Mono',monospace;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
+.tool:hover{border-color:var(--ink)}.tool.active{background:var(--ink);color:#f4f1e8;border-color:var(--ink)}
+.tool svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+input[type=color]{width:100%;height:38px;border:1px solid var(--line);padding:3px;background:transparent;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.range-line{display:flex;justify-content:space-between;font:10px 'DM Mono',monospace;color:var(--muted);margin-bottom:8px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.action{height:37px;border:1px solid var(--line);background:transparent;font:10px 'DM Mono',monospace;text-transform:uppercase;cursor:pointer;color:var(--ink)}.action:hover{border-color:var(--ink)}.action.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.stage{min-width:0;border:1px solid var(--line);background:#d9d7cf;padding:14px;display:flex;flex-direction:column}
+.stage-top{display:flex;justify-content:space-between;align-items:center;padding:0 2px 12px}.stage-top .mono{color:#62655e}
+.canvas-wrap{position:relative;flex:1;min-height:500px;background:#fff;overflow:hidden;box-shadow:0 2px 10px #24251d12;touch-action:none}
+canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.stage-bottom{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 0;gap:10px}
+.status{font:10px 'DM Mono',monospace;color:#62655e}.toggle{display:flex;align-items:center;gap:8px;font:10px 'DM Mono',monospace;color:#62655e;cursor:pointer}.toggle input{accent-color:var(--accent)}
+footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:17px 4vw;color:var(--muted);font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:760px){header{height:62px}.intro{display:block}.intro p{margin-top:16px}.workspace{grid-template-columns:1fr}.tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tools .wide{grid-column:1/-1}.canvas-wrap{min-height:58vh}.stage{padding:9px}.meta{display:none}}
+@media(max-width:420px){main{padding-top:27px}.tools{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="top"><span>Независимый журнал наблюдений</span><span>Выпуск № 01 · 2026</span></div>
-<header><a class="logo" href="#">ПО<span><i>Л</i></span>Е</a><nav class="nav"><a href="#stories">МАТЕРИАЛЫ</a><a href="#about">О ЖУРНАЛЕ</a><a href="#letters">ЗАМЕТКИ</a></nav><div class="tools"><span>Читать медленно</span><button class="circle" id="searchToggle" aria-label="Поиск">⌕</button></div></header>
-<div class="search" id="searchPanel"><input id="searchInput" type="search" placeholder="Найти материал..." aria-label="Поиск материалов"></div>
+<header><div class="brand"><span class="mark"></span> ЛИСТ</div><div class="meta">Браузерная мастерская / 001</div></header>
 <main>
-<section class="hero"><div><div class="eyebrow">Там, где начинается внимание</div><h1>Мир<br>в деталях<span>.</span><br><em>Без спешки.</em></h1><p class="intro">ПОЛЕ — журнал о пространствах, предметах и явлениях, которые обычно остаются на периферии взгляда. Исследуем привычное, чтобы увидеть его заново.</p></div>
-<div class="hero-art"><svg viewBox="0 0 650 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Абстрактный пейзаж с холмами и солнцем"><rect width="650" height="500" fill="#9ba497"/><circle cx="470" cy="145" r="73" fill="#d8c8a8"/><path d="M0 315L130 190 245 295 365 155 510 300 650 205V500H0Z" fill="#68796d"/><path d="M0 365L160 270 285 355 430 245 650 365V500H0Z" fill="#455b50"/><path d="M0 415Q140 335 280 410T650 390V500H0Z" fill="#293d35"/><path d="M365 155L410 212 390 204 370 226 350 206 330 216Z" fill="#e2ded1" opacity=".8"/><g stroke="#e9e6de" opacity=".35" fill="none"><path d="M35 55H230M35 65H165M35 75H195"/></g></svg><div class="art-caption">Пейзаж № 001 · Тихая линия</div></div></section>
-<div class="issue"><span>Исследовать окружающее</span><b>Наблюдение — тоже действие</b><span>Основан в 2026</span></div>
-<section id="stories"><div class="section"><h2>Последние материалы</h2><small>Коллекция / 01—03</small></div>
-<div class="filters"><button class="filter active" data-filter="all">Все темы</button><button class="filter" data-filter="places">Места</button><button class="filter" data-filter="objects">Предметы</button><button class="filter" data-filter="nature">Природа</button></div>
-<div class="grid" id="grid">
-<article class="story" data-category="places" data-search="город архитектура бетон линии пространство"><div class="visual"><svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice"><rect width="420" height="260" fill="#b9b8aa"/><path d="M0 0H420V260H0Z" fill="#a8aa9e"/><path d="M40 260V65L210 20V260Z" fill="#d5d0c3"/><path d="M210 20L385 68V260H210Z" fill="#7b887e"/><path d="M40 65L210 20V260H40Z" fill="none" stroke="#424d45" stroke-width="2"/><g stroke="#59665c" stroke-width="2" opacity=".7"><path d="M80 55V260M120 45V260M160 35V260M250 32V260M295 45V260M340 58V260"/></g><path d="M0 220L420 170V260H0Z" fill="#5b655b" opacity=".35"/></svg></div><div class="body"><div class="meta"><span>Места</span><span>06 мин чтения</span></div><h3>Геометрия тишины</h3><p>Почему строгие линии старых зданий заставляют нас замедлиться и внимательнее смотреть по сторонам.</p><div class="foot"><a class="read" href="#letters">Читать материал ↗</a><button class="save" aria-label="Сохранить материал" title="Сохранить">＋</button></div></div></article>
-<article class="story" data-category="objects" data-search="предметы вещи керамика чашка повседневность"><div class="visual"><svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice"><rect width="420" height="260" fill="#d2c9b9"/><ellipse cx="210" cy="220" rx="140" ry="20" fill="#9d978a" opacity=".4"/><path d="M130 82Q210 104 290 82L278 196Q210 228 142 196Z" fill="#eee7d9"/><ellipse cx="210" cy="83" rx="80" ry="19" fill="#f7f0e2"/><ellipse cx="210" cy="85" rx="62" ry="11" fill="#8b7967"/><path d="M285 110Q355 92 345 160Q337 204 280 178" fill="none" stroke="#eee7d9" stroke-width="18"/><path d="M151 125Q210 143 270 125" fill="none" stroke="#c1b6a4" stroke-width="2"/></svg></div><div class="body"><div class="meta"><span>Предметы</span><span>04 мин чтения</span></div><h3>Вещи с историей</h3><p>Обычная керамическая чашка — маленький пример того, как форма становится частью ежедневного ритуала.</p><div class="foot"><a class="read" href="#letters">Читать материал ↗</a><button class="save" aria-label="Сохранить материал" title="Сохранить">＋</button></div></div></article>
-<article class="story" data-category="nature" data-search="природа лес растения свет листья сезон"><div class="visual"><svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice"><rect width="420" height="260" fill="#aab5a4"/><path d="M0 0H420V260H0Z" fill="#879985"/><g fill="#455c4b"><path d="M50 260Q10 160 55 35Q115 145 95 260Z"/><path d="M150 260Q100 130 170 0Q225 130 205 260Z"/><path d="M300 260Q245 125 330 15Q390 135 370 260Z"/></g><g fill="#c6c7a8" opacity=".8"><ellipse cx="100" cy="85" rx="25" ry="55" transform="rotate(-35 100 85)"/><ellipse cx="260" cy="100" rx="22" ry="52" transform="rotate(32 260 100)"/><ellipse cx="225" cy="190" rx="18" ry="42" transform="rotate(-30 225 190)"/></g><path d="M0 230Q140 190 240 235T420 210V260H0Z" fill="#344b3b"/></svg></div><div class="body"><div class="meta"><span>Природа</span><span>05 мин чтения</span></div><h3>Свет между листьями</h3><p>Небольшое наблюдение о том, как меняется знакомый лес в течение одного короткого дня.</p><div class="foot"><a class="read" href="#letters">Читать материал ↗</a><button class="save" aria-label="Сохранить материал" title="Сохранить">＋</button></div></div></article>
-</div><div class="empty" id="empty">Ничего не найдено. Попробуйте другой запрос.</div></section>
-<section class="note" id="about"><div><div class="eyebrow">Принцип редакции</div><h2>Внимание —<br>это способ видеть.</h2></div><div class="note-copy"><p>Мы не стремимся охватить всё. Нам интересны конкретные детали: фактура стены, свет в окне, след времени на знакомой вещи. Из таких наблюдений складывается более точная картина мира.</p><p>Каждый материал — отдельная точка на карте повседневности.</p></div></section>
-<section id="letters"><div class="section"><h2>Полевые заметки</h2><small>Открытая тетрадь</small></div><p class="intro" style="padding-bottom:50px">Новые истории появятся здесь. Пока это первая страница журнала — начало коллекции наблюдений.</p></section>
+<section class="intro"><div><div class="eyebrow">Инструмент для быстрых идей</div><h1>Сначала линия.<br>Потом всё остальное.</h1></div><p>Небольшое пространство для набросков, схем и заметок. Без регистрации и лишних панелей. Ваши рисунки остаются в этом браузере, пока Вы не сохраните их.</p></section>
+<section class="workspace">
+<aside class="tools">
+<div class="wide"><div class="group-title">Инструменты</div><div class="tool-grid">
+<button class="tool active" data-tool="pen"><svg viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m14 7 3 3"/></svg>Кисть</button>
+<button class="tool" data-tool="line"><svg viewBox="0 0 24 24"><path d="M4 20 20 4"/></svg>Линия</button>
+<button class="tool" data-tool="rect"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14"/></svg>Рамка</button>
+<button class="tool" data-tool="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>Круг</button>
+<button class="tool" data-tool="eraser"><svg viewBox="0 0 24 24"><path d="m3 15 9-10 9 8-7 7H8l-5-5Z"/><path d="m8 20 7-8"/></svg>Ластик</button>
+</div></div>
+<div><div class="group-title">Цвет линии</div><input id="color" type="color" value="#252823"></div>
+<div><div class="range-line"><span>Толщина</span><span id="sizeValue">4 px</span></div><input id="size" type="range" min="1" max="32" value="4"></div>
+<div class="wide"><div class="group-title">Действия</div><div class="actions">
+<button class="action" id="undo">Отменить</button><button class="action" id="redo">Повторить</button>
+<button class="action" id="clear">Очистить</button><button class="action primary" id="save">Скачать PNG</button>
+</div></div>
+</aside>
+<section class="stage">
+<div class="stage-top"><span class="mono">Рабочий лист / Без номера</span><span class="mono" id="dimensions">—</span></div>
+<div class="canvas-wrap" id="canvasWrap"><canvas id="board"></canvas></div>
+<div class="stage-bottom"><span class="status" id="status">ГОТОВО К РАБОТЕ</span><label class="toggle"><input id="grid" type="checkbox" checked> Сетка</label></div>
+</section>
+</section>
 </main>
-<footer><a class="logo" href="#">ПО<span><i>Л</i></span>Е</a><span>Независимое издание · 2026</span><span>Смотреть внимательнее ↗</span></footer>
+<footer><span>ЛИСТ — цифровая мастерская</span><span>Создано для свободного черчения</span></footer>
 <script>
-const filters=[...document.querySelectorAll('.filter')], cards=[...document.querySelectorAll('.story')], searchInput=document.getElementById('searchInput');let category='all';
-function update(){const q=(searchInput.value||'').trim().toLowerCase();let shown=0;cards.forEach(card=>{const ok=(category==='all'||card.dataset.category===category)&&(!q||(card.dataset.search+' '+card.innerText).toLowerCase().includes(q));card.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
-filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.filter;update()}));
-document.getElementById('searchToggle').addEventListener('click',()=>{document.getElementById('searchPanel').classList.toggle('open');if(document.getElementById('searchPanel').classList.contains('open'))searchInput.focus()});searchInput.addEventListener('input',update);
-document.querySelectorAll('.save').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('saved');b.textContent=b.classList.contains('saved')?'✓':'＋';b.title=b.classList.contains('saved')?'Сохранено':'Сохранить'}));
+const canvas=document.getElementById('board'),wrap=document.getElementById('canvasWrap'),ctx=canvas.getContext('2d');
+const colorInput=document.getElementById('color'),sizeInput=document.getElementById('size'),gridInput=document.getElementById('grid');
+let tool='pen',drawing=false,start=null,last=null,history=[],redoStack=[],snapshot=null,gridOn=true;
+function dimensions(){const r=wrap.getBoundingClientRect();return {w:Math.max(1,Math.floor(r.width)),h:Math.max(1,Math.floor(r.height))}}
+function saveState(){try{history.push(canvas.toDataURL());if(history.length>35)history.shift();redoStack=[]}catch(e){}}
+function drawGrid(){if(!gridOn)return;ctx.save();ctx.strokeStyle='#e9e9e5';ctx.lineWidth=1;for(let x=0;x<canvas.width;x+=24){ctx.beginPath();ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,canvas.height);ctx.stroke()}for(let y=0;y<canvas.height;y+=24){ctx.beginPath();ctx.moveTo(0,y+.5);ctx.lineTo(canvas.width,y+.5);ctx.stroke()}ctx.restore()}
+function renderBase(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);drawGrid()}
+function resize(){const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);const d=dimensions();canvas.width=d.w*devicePixelRatio;canvas.height=d.h*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);renderBase();if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,d.w,d.h);document.getElementById('dimensions').textContent=d.w+' × '+d.h}
+function point(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function style(){ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Number(sizeInput.value);ctx.strokeStyle=tool==='eraser'?'#ffffff':colorInput.value}
+function drawShape(a,b){style();ctx.beginPath();if(tool==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else if(tool==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y)}else if(tool==='circle'){const rx=(b.x-a.x)/2,ry=(b.y-a.y)/2;ctx.ellipse(a.x+rx,a.y+ry,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2)}ctx.stroke()}
+function restore(data,stack){const img=new Image();img.onload=()=>{renderBase();ctx.drawImage(img,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio)};img.src=data}
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);start=last=point(e);saveState();snapshot=canvas.toDataURL();style();if(tool==='pen'||tool==='eraser'){ctx.beginPath();ctx.moveTo(start.x,start.y)}document.getElementById('status').textContent='РИСОВАНИЕ…'});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);if(tool==='pen'||tool==='eraser'){style();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p}else{const img=new Image();img.onload=()=>{renderBase();ctx.drawImage(img,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio);drawShape(start,p)};img.src=snapshot}});
+function finish(){if(!drawing)return;drawing=false;start=null;snapshot=null;document.getElementById('status').textContent='ИЗМЕНЕНИЯ СОХРАНЕНЫ'}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));canvas.style.cursor=tool==='eraser'?'cell':'crosshair'}));
+sizeInput.addEventListener('input',()=>document.getElementById('sizeValue').textContent=sizeInput.value+' px');
+gridInput.addEventListener('change',()=>{const image=canvas.toDataURL();gridOn=gridInput.checked;const img=new Image();img.onload=()=>{renderBase();ctx.drawImage(img,0,0,canvas.width/devicePixelRatio,canvas.height/devicePixelRatio)};img.src=image});
+document.getElementById('undo').onclick=()=>{if(!history.length)return;redoStack.push(canvas.toDataURL());restore(history.pop())};
+document.getElementById('redo').onclick=()=>{if(!redoStack.length)return;history.push(canvas.toDataURL());restore(redoStack.pop())};
+document.getElementById('clear').onclick=()=>{if(!confirm('Очистить рабочий лист?'))return;saveState();renderBase();document.getElementById('status').textContent='ЛИСТ ОЧИЩЕН'};
+document.getElementById('save').onclick=()=>{const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;const c=out.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,0,0);const a=document.createElement('a');a.download='list-sketch.png';a.href=out.toDataURL('image/png');a.click();document.getElementById('status').textContent='PNG ЭКСПОРТИРОВАН'};
+new ResizeObserver(()=>resize()).observe(wrap);resize();saveState();
 </script>
 </body></html>
