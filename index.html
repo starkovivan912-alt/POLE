@@ -254,8 +254,9 @@ document.getElementById('resetCode').addEventListener('click',()=>{
   runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА';
   pyStatus.textContent=pyodideInstance?'PYTHON 3 · ГОТОВ':'PYTHON ЗАГРУЗИТСЯ ПРИ ПЕРВОМ ЗАПУСКЕ';
 });
-updateLineNumbers();codeOutput.textContent='Редактор сброшен. Нажмите «Запустить».';runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА'});
+updateLineNumbers();codeOutput.textContent='Редактор сброшен. Нажмите «Запустить».';runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА';
 updateLineNumbers();
-\nconst links=[...document.querySelectorAll('.side a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>s&&observer.observe(s));
+
+const links=[...document.querySelectorAll('.side a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>s&&observer.observe(s));
 </script>
 </body></html>
