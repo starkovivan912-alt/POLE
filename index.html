@@ -83,7 +83,7 @@ print("Программа выполнена.")</textarea></div>
 <div class="output-head"><span>ВЫВОД ПРОГРАММЫ</span><span id="runtimeStatus">СРЕДА НЕ ЗАГРУЖЕНА</span></div><pre id="codeOutput" class="code-output">Нажмите «Запустить», чтобы выполнить код.</pre>
 <div class="editor-foot"><span>Выполнение в браузере · Без отправки кода на сервер</span><span id="pyStatus">PYTHON ЗАГРУЗИТСЯ ПРИ ПЕРВОМ ЗАПУСКЕ</span></div>
 </div>
-<p class="editor-hint">Примечание: среда загружается с CDN при первом запуске, поэтому для выполнения кода требуется подключение к интернету. Команды, ожидающие ввод через <code>input()</code>, пока не поддерживаются.</p>
+<p class="editor-hint">Примечание: среда загружается с CDN при первом запуске, поэтому требуется интернет. Вызов <code>input()</code> открывает окно ввода браузера; введённый текст возвращается в программу как строка.</p>
 </section>
 <section id="route"><div class="section-head"><div><div class="eyebrow">С чего начать</div><h2>Маршрут обучения</h2></div><p>Идите по порядку: каждый следующий раздел использует идеи из предыдущего.</p></div>
 <div class="path">
@@ -232,7 +232,11 @@ document.getElementById('runCode').addEventListener('click',async()=>{
     let stderr='';
     py.setStdout({batched:text=>{stdout+=text;}});
     py.setStderr({batched:text=>{stderr+=text;}});
-    await py.runPythonAsync(source);
+    py.globals.set('__browser_input',prompt=>{
+      const value=window.prompt(String(prompt??''));
+      return value===null?'':value;
+    });
+    await py.runPythonAsync('import builtins as __browser_builtins\\n__browser_builtins.input = __browser_input\\n'+source);
     const result=(stdout+stderr).replace(/\n+$/,'');
     codeOutput.textContent=result||'✓ Программа завершилась без ошибок. Вывода нет.';
     runtimeStatus.textContent='ВЫПОЛНЕНО';
