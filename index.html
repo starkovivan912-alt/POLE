@@ -89,6 +89,19 @@ document.getElementById('undo').onclick=()=>{if(!history.length)return;redoStack
 document.getElementById('redo').onclick=()=>{if(!redoStack.length)return;history.push(canvas.toDataURL());restore(redoStack.pop())};
 document.getElementById('clear').onclick=()=>{if(!confirm('Очистить рабочий лист?'))return;saveState();renderBase();document.getElementById('status').textContent='ЛИСТ ОЧИЩЕН'};
 document.getElementById('save').onclick=()=>{const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;const c=out.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,0,0);const a=document.createElement('a');a.download='list-sketch.png';a.href=out.toDataURL('image/png');a.click();document.getElementById('status').textContent='PNG ЭКСПОРТИРОВАН'};
+document.addEventListener('keydown',e=>{
+  const mod=e.ctrlKey||e.metaKey;
+  if(!mod||e.altKey)return;
+  const key=e.key.toLowerCase();
+  if(key==='z'){
+    e.preventDefault();
+    if(e.shiftKey)document.getElementById('redo').click();
+    else document.getElementById('undo').click();
+  }else if(key==='y'){
+    e.preventDefault();
+    document.getElementById('redo').click();
+  }
+});
 new ResizeObserver(()=>resize()).observe(wrap);resize();saveState();
 </script>
 </body></html>
