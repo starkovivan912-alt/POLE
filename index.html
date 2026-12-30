@@ -163,14 +163,98 @@ const lineNumbers=document.getElementById('lineNumbers');
 const codeOutput=document.getElementById('codeOutput');
 const runtimeStatus=document.getElementById('runtimeStatus');
 const pyStatus=document.getElementById('pyStatus');
-let pyodideInstance=null,pyodideLoading=null;
-function updateLineNumbers(){const count=codeEditor.value.split('\\n').length;lineNumbers.textContent=Array.from({length:count},(_,i)=>i+1).join('\\n')}
+let pyodideInstance=null;
+let pyodideLoading=null;
+
+function updateLineNumbers(){
+  const count=codeEditor.value.split('\n').length;
+  lineNumbers.textContent=Array.from({length:count},(_,i)=>i+1).join('\n');
+}
+function syncEditorScroll(){
+  lineNumbers.scrollTop=codeEditor.scrollTop;
+}
 codeEditor.addEventListener('input',updateLineNumbers);
-codeEditor.addEventListener('scroll',()=>{lineNumbers.scrollTop=codeEditor.scrollTop});
-codeEditor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=codeEditor.selectionStart,b=codeEditor.selectionEnd;codeEditor.setRangeText('    ',a,b,'end');updateLineNumbers()}if(e.key==='Enter'){e.preventDefault();const a=codeEditor.selectionStart;const before=codeEditor.value.slice(0,a);const indent=(before.match(/(?:^|\\n)([ \\t]*)[^\\n]*$/)||[])[1]||'';codeEditor.setRangeText('\\n'+indent,a,codeEditor.selectionEnd,'end');updateLineNumbers()}});
-async function loadPython(){if(pyodideInstance)return pyodideInstance;if(pyodideLoading)return pyodideLoading;runtimeStatus.textContent='ЗАГРУЗКА PYTHON…';pyStatus.textContent='ЗАГРУЗКА ИНТЕРПРЕТАТОРА';pyodideLoading=new Promise((resolve,reject)=>{if(window.loadPyodide){resolve();return}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';s.onload=resolve;s.onerror=()=>reject(new Error('Не удалось загрузить Python с CDN. Проверьте подключение к интернету.'));document.head.appendChild(s)}).then(async()=>{pyodideInstance=await window.loadPyodide();return pyodideInstance}).catch(e=>{pyodideLoading=null;throw e});return pyodideLoading}
-document.getElementById('runCode').addEventListener('click',async()=>{const btn=document.getElementById('runCode');btn.disabled=true;btn.textContent='ЗАПУСК…';codeOutput.textContent='';try{const py=await loadPython();let output='';py.setStdout({batched:s=>output+=s});py.setStderr({batched:s=>output+=s});await py.runPythonAsync(codeEditor.value);codeOutput.textContent=output||'Код выполнен. Вывода нет.';runtimeStatus.textContent='ВЫПОЛНЕНО';pyStatus.textContent='PYTHON 3 · ГОТОВ'}catch(e){codeOutput.textContent=String(e);runtimeStatus.textContent='ОШИБКА ВЫПОЛНЕНИЯ';pyStatus.textContent='ПРОВЕРЬТЕ КОД'}finally{btn.disabled=false;btn.textContent='▶ ЗАПУСТИТЬ'}});
-document.getElementById('resetCode').addEventListener('click',()=>{codeEditor.value='name = "Python"\\nfor number in range(1, 4):\\n    print(f"{name}: шаг {number}")\\n\\nprint("Программа выполнена.")';updateLineNumbers();codeOutput.textContent='Редактор сброшен. Нажмите «Запустить».';runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА'});
+codeEditor.addEventListener('scroll',syncEditorScroll);
+codeEditor.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){
+    e.preventDefault();
+    const start=codeEditor.selectionStart;
+    const end=codeEditor.selectionEnd;
+    codeEditor.setRangeText('    ',start,end,'end');
+    updateLineNumbers();
+  }
+  if(e.key==='Enter'){
+    e.preventDefault();
+    const pos=codeEditor.selectionStart;
+    const before=codeEditor.value.slice(0,pos);
+    const line=before.slice(before.lastIndexOf('\n')+1);
+    const indent=(line.match(/^[ \t]*/)||[''])[0];
+    const extra=/:\s*$/.test(line)?'    ':'';
+    codeEditor.setRangeText('\n'+indent+extra,pos,codeEditor.selectionEnd,'end');
+    updateLineNumbers();
+  }
+});
+
+async function loadPython(){
+  if(pyodideInstance)return pyodideInstance;
+  if(pyodideLoading)return pyodideLoading;
+  runtimeStatus.textContent='ЗАГРУЗКА PYTHON…';
+  pyStatus.textContent='ЗАГРУЗКА ИНТЕРПРЕТАТОРА';
+  pyodideLoading=(async()=>{
+    if(!window.loadPyodide){
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';
+        script.onload=resolve;
+        script.onerror=()=>reject(new Error('Не удалось загрузить Python. Проверьте подключение к интернету и доступность CDN.'));
+        document.head.appendChild(script);
+      });
+    }
+    pyodideInstance=await window.loadPyodide();
+    return pyodideInstance;
+  })().catch(error=>{
+    pyodideLoading=null;
+    throw error;
+  });
+  return pyodideLoading;
+}
+
+document.getElementById('runCode').addEventListener('click',async()=>{
+  const button=document.getElementById('runCode');
+  const source=codeEditor.value;
+  button.disabled=true;
+  button.textContent='ЗАПУСК…';
+  codeOutput.textContent='Подготовка среды Python…';
+  runtimeStatus.textContent='ВЫПОЛНЕНИЕ';
+  try{
+    const py=await loadPython();
+    let stdout='';
+    let stderr='';
+    py.setStdout({batched:text=>{stdout+=text;}});
+    py.setStderr({batched:text=>{stderr+=text;}});
+    await py.runPythonAsync(source);
+    const result=(stdout+stderr).replace(/\n+$/,'');
+    codeOutput.textContent=result||'✓ Программа завершилась без ошибок. Вывода нет.';
+    runtimeStatus.textContent='ВЫПОЛНЕНО';
+    pyStatus.textContent='PYTHON 3 · ГОТОВ';
+  }catch(error){
+    codeOutput.textContent='Traceback / ошибка выполнения:\n'+String(error);
+    runtimeStatus.textContent='ОШИБКА';
+    pyStatus.textContent='ПРОВЕРЬТЕ КОД';
+  }finally{
+    button.disabled=false;
+    button.textContent='▶ ЗАПУСТИТЬ';
+  }
+});
+
+document.getElementById('resetCode').addEventListener('click',()=>{
+  codeEditor.value='name = "Python"\nfor number in range(1, 4):\n    print(f"{name}: шаг {number}")\n\nprint("Программа выполнена.")';
+  updateLineNumbers();
+  codeOutput.textContent='Редактор сброшен. Нажмите «Запустить».';
+  runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА';
+  pyStatus.textContent=pyodideInstance?'PYTHON 3 · ГОТОВ':'PYTHON ЗАГРУЗИТСЯ ПРИ ПЕРВОМ ЗАПУСКЕ';
+});
+updateLineNumbers();codeOutput.textContent='Редактор сброшен. Нажмите «Запустить».';runtimeStatus.textContent=pyodideInstance?'ГОТОВ':'СРЕДА НЕ ЗАГРУЖЕНА'});
 updateLineNumbers();
 \nconst links=[...document.querySelectorAll('.side a')];const sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-20% 0px -65% 0px'});sections.forEach(s=>s&&observer.observe(s));
 </script>
