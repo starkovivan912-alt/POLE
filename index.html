@@ -242,7 +242,7 @@ document.getElementById('runCode').addEventListener('click',async()=>{
       '    return str(__browser_input_callback(prompt))',
       '__browser_builtins.input = __browser_input',
       ''
-    ].join('\\n');
+    ].join('\n');
     await py.runPythonAsync(inputSetup+source);
     const result=(stdout+stderr).replace(/\n+$/,'');
     codeOutput.textContent=result||'✓ Программа завершилась без ошибок. Вывода нет.';
