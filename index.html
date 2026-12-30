@@ -232,11 +232,18 @@ document.getElementById('runCode').addEventListener('click',async()=>{
     let stderr='';
     py.setStdout({batched:text=>{stdout+=text;}});
     py.setStderr({batched:text=>{stderr+=text;}});
-    py.globals.set('__browser_input',prompt=>{
+    py.globals.set('__browser_input_callback',prompt=>{
       const value=window.prompt(String(prompt??''));
       return value===null?'':value;
     });
-    await py.runPythonAsync('import builtins as __browser_builtins\n__browser_builtins.input = __browser_input\n'+source);
+    const inputSetup=[
+      'import builtins as __browser_builtins',
+      'def __browser_input(prompt=""):',
+      '    return str(__browser_input_callback(prompt))',
+      '__browser_builtins.input = __browser_input',
+      ''
+    ].join('\\n');
+    await py.runPythonAsync(inputSetup+source);
     const result=(stdout+stderr).replace(/\n+$/,'');
     codeOutput.textContent=result||'✓ Программа завершилась без ошибок. Вывода нет.';
     runtimeStatus.textContent='ВЫПОЛНЕНО';
